@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodify - The Sonic Ether</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <div class="container">
+    <header>
+      <h1>Moodify</h1>
+      <p class="subtitle">Bana nasıl hissettiğini anlat, sana sonik etheri getireyim.</p>
+    </header>
+
+    <!-- Phase 1: Input -->
+    <main id="input-view" class="input-section fade-in">
+      <textarea id="mood-input"
+        placeholder="Bugün nasıl hissediyorsun? Yağmurlu bir günde kahve içerken camdan dışarı bakmak gibi mi? Ya da güneşli bir sabah koşusuna çıkmak gibi mi..."></textarea>
+
+      <div class="categories-section">
+        <select class="cyber-select" id="genre-select">
+          <option value="">🎵 Tür (Opsiyonel)</option>
+          <option value="lofi">Lo-Fi</option>
+          <option value="ambient">Ambient</option>
+          <option value="electronic">Elektronik</option>
+          <option value="acoustic">Akustik</option>
+          <option value="jazz">Jazz</option>
+        </select>
+
+        <select class="cyber-select" id="focus-select">
+          <option value="">🎧 Odak (Opsiyonel)</option>
+          <option value="instrumental">Vokalsiz</option>
+          <option value="upbeat">Hareketli</option>
+          <option value="chill">Sakinleştirici</option>
+          <option value="deep">Derin</option>
+        </select>
+
+        <select class="cyber-select" id="activity-select">
+          <option value="">🏃‍♀️ Aktivite (Opsiyonel)</option>
+          <option value="focus">Odaklanma</option>
+          <option value="rain">Yağmurlu Gün</option>
+          <option value="sleep">Uyku Öncesi</option>
+          <option value="walk">Gece Yürüyüşü</option>
+        </select>
+      </div>
+
+      <div class="action-row">
+        <button id="analyze-btn">Ether'e Gönder</button>
+      </div>
+    </main>
+
+    <!-- Phase 2: Loading State -->
+    <div id="loading-view" class="loading-ether">
+      <div class="ether-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+      </div>
+      <div class="loading-text">Duygular analiz ediliyor...</div>
+    </div>
+
+    <!-- Phase 3: Results -->
+    <section id="results-view" class="results-section">
+      <div class="results-header">
+        <h2>Senin İçin Yankılananlar</h2>
+        <button id="reset-btn" class="btn-secondary">Yeni Hisler</button>
+      </div>
+      <div id="cards-container" class="cards-container">
+        <!-- Cards will be injected via JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Reusable SVG Icon -->
+  <svg style="display:none;">
+    <defs>
+      <g id="music-icon">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+      </g>
+    </defs>
+  </svg>
+
+  <script src="app.js?v=3"></script>
+</body>
+
+</html>
